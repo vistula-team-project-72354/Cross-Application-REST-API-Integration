@@ -6,7 +6,7 @@ Practical assignment for **Team Project – IT**, Vistula University.
 |---|---|
 | **Student ID** | **72354** — Kateryna Kalyna |
 | **Partner's student ID** | **71661** — Denys Rybka |
-| **This application (deployed)** | <!-- TODO: paste the https://…workers.dev URL after the first deploy --> |
+| **This application (deployed)** | https://kate-market-72354.kalyna-kateryna-72354.workers.dev |
 | **Partner's application (deployed)** | <!-- TODO: paste the partner's URL --> |
 | **Partner's GitHub repository** | <!-- TODO: paste the partner's repository URL --> |
 | **Shared API contract** | [API-CONTRACT.md](API-CONTRACT.md) |
@@ -103,7 +103,7 @@ The catalogue. **This is the endpoint the partner application consumes.**
 Optional filters: `?name=<substring>` (case-insensitive), `?category=<exact>`.
 
 ```bash
-curl https://<this-app>/api/products
+curl https://kate-market-72354.kalyna-kateryna-72354.workers.dev/api/products
 ```
 
 ```json
@@ -129,7 +129,7 @@ An empty result is `200` with `[]` — never `204`, never `404`.
 ### `GET /api/products/{id}`
 
 ```bash
-curl https://<this-app>/api/products/1
+curl https://kate-market-72354.kalyna-kateryna-72354.workers.dev/api/products/1
 ```
 
 `200` with one product, or `404`:
@@ -149,7 +149,7 @@ curl https://<this-app>/api/products/1
 Numeric strings are accepted and coerced, so an HTML form works unchanged.
 
 ```bash
-curl -X POST https://<this-app>/api/products \
+curl -X POST https://kate-market-72354.kalyna-kateryna-72354.workers.dev/api/products \
   -H "Content-Type: application/json" \
   -d '{"name":"Wiper blade WB-24","category":"Electrics","price":11.49,"stock":42}'
 ```
@@ -192,7 +192,7 @@ Invalid payloads get `400` with the failing fields listed:
 Full replacement of a product. `200` with the updated object, or `404`.
 
 ```bash
-curl -X PUT https://<this-app>/api/products/9 \
+curl -X PUT https://kate-market-72354.kalyna-kateryna-72354.workers.dev/api/products/9 \
   -H "Content-Type: application/json" \
   -d '{"name":"Wiper blade WB-24 (pair)","category":"Electrics","price":19.9,"stock":40}'
 ```
@@ -202,7 +202,7 @@ curl -X PUT https://<this-app>/api/products/9 \
 `204 No Content` with an empty body, or `404` if it is already gone.
 
 ```bash
-curl -i -X DELETE https://<this-app>/api/products/9
+curl -i -X DELETE https://kate-market-72354.kalyna-kateryna-72354.workers.dev/api/products/9
 ```
 
 ### `GET /api/products/statistics`
@@ -379,7 +379,24 @@ npm run db:migrate:remote
 npm run deploy
 ```
 
-Wrangler prints the public URL, `https://kate-market-72354.<subdomain>.workers.dev`.
+Wrangler prints the public URL. For this deployment it is `https://kate-market-72354.kalyna-kateryna-72354.workers.dev`.
+
+A few things worth knowing before the first deploy:
+
+- **Wrangler picks the account silently when the login can see only one.** A
+  Cloudflare OAuth token is granted per account, not per user, so a token
+  issued earlier for a different account will deploy there without asking.
+  `account_id` is therefore pinned in `wrangler.jsonc`. To switch accounts run
+  `wrangler logout`, then `wrangler login`, and select the right account on the
+  consent screen.
+- **A `workers.dev` subdomain is unique across all of Cloudflare and is chosen
+  once per account.** On the first deploy Wrangler tries to register the
+  Worker's own name as the subdomain; if that name is already taken anywhere on
+  Cloudflare the deploy fails, and the subdomain has to be registered by hand in
+  the dashboard under Workers & Pages. Wrangler has no command for this.
+- A freshly registered subdomain needs two to three minutes before its TLS
+  certificate is issued. Until then the address resolves in DNS but the
+  handshake fails. This is normal; wait and retry.
 
 Finally, set the partner's base URL in the `vars` block of `wrangler.jsonc` —
 no trailing slash, no `/api` suffix — and deploy again:
@@ -400,15 +417,38 @@ application uses.
 
 ## 6. Screenshots
 
-<!-- TODO: take these from the DEPLOYED app once the partner URL is set, not from localhost -->
+All screenshots below are taken from the deployed application at
+`https://kate-market-72354.kalyna-kateryna-72354.workers.dev`, not from
+localhost.
+
+**Own catalogue, served from this application's own D1 database.**
+
+![Own catalogue](doc/00-local-catalogue.jpg)
+
+**Creating a product through the web interface.**
+
+![Create a product](doc/03-crud-create.jpg)
+
+**External section while the partner API cannot be reached.** The source line
+names the partner and states that the data is fetched by this application's
+backend. The own catalogue above keeps working — this is the fallback the
+assignment requires.
+
+![External section unavailable](doc/06-external-unavailable.jpg)
+
+**`GET /api/products` — this application's REST API in the browser.** Every
+item carries `supplierId: "72354"`, so the origin of the data stays visible.
+
+![GET /api/products](doc/04-api-products.jpg)
+
+Three more screenshots are added once the partner's application is deployed and
+`PARTNER_API_BASE_URL` is set:
 
 | | |
 |---|---|
-| Both sections, partner online | `doc/01-both-sections-live.png` |
-| External section with the partner down (cached) | `doc/02-external-cached.png` |
-| Creating a product through the web interface | `doc/03-crud-create.png` |
-| `GET /api/products` in the browser | `doc/04-api-products.png` |
-| `GET /api/external/products` in the browser | `doc/05-api-external.png` |
+| Both sections with the partner online | `doc/01-both-sections-live.jpg` |
+| External section served from the cached snapshot after the partner goes down | `doc/02-external-cached.jpg` |
+| `GET /api/external/products` with live partner data | `doc/05-api-external.jpg` |
 
 ---
 

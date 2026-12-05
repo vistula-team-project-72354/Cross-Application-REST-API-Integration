@@ -1,6 +1,11 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "kate-market-72354",
+
+  // Pinned on purpose. Without it Wrangler deploys to whichever account the
+  // current login happens to see, which is how this project first landed in
+  // the wrong Cloudflare account. Account "vistula".
+  "account_id": "5e633f68c1a86b0ddd3d5c114eb88305",
   "main": "src/index.js",
   "compatibility_date": "2026-12-01",
 
@@ -19,7 +24,7 @@
     {
       "binding": "DB",
       "database_name": "kate-market",
-      "database_id": "REPLACE_WITH_DATABASE_ID",
+      "database_id": "57cbf6af-caeb-40e3-9278-77021e6cbcde",
       "migrations_dir": "migrations"
     }
   ],

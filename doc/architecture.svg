@@ -55,7 +55,7 @@
   <text class="t box" x="215" y="292" text-anchor="middle">Own database — Cloudflare D1 (SQLite)</text>
   <text class="t sub" x="215" y="310" text-anchor="middle">products · external_snapshot</text>
 
-  <text class="t sub" x="215" y="345" text-anchor="middle">https://kate-market-72354.&lt;subdomain&gt;.workers.dev</text>
+  <text class="t sub" x="215" y="345" text-anchor="middle">kate-market-72354.kalyna-kateryna-72354.workers.dev</text>
 
   <!-- ===================== Application B ===================== -->
   <rect x="530" y="50" width="350" height="310" rx="10" fill="none" stroke="#c9d1d9" stroke-width="1.5" stroke-dasharray="6 5"/>
