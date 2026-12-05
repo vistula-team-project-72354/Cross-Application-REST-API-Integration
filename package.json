@@ -1,0 +1,24 @@
+{
+  "name": "kate-market-72354",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Marketplace with its own product catalogue and an external supplier catalogue consumed from a partner REST API. Cross-Application REST API Integration, Team Project - IT, Vistula.",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "db:create": "wrangler d1 create kate-market",
+    "db:migrate:local": "wrangler d1 migrations apply kate-market --local",
+    "db:migrate:remote": "wrangler d1 migrations apply kate-market --remote",
+    "partner:stub": "node tools/partner-stub.mjs",
+    "partner:stub:fail": "node tools/partner-stub.mjs --fail",
+    "tail": "wrangler tail"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-pool-workers": "^0.9.0",
+    "vitest": "~3.2.0",
+    "wrangler": "^4.0.0"
+  }
+}

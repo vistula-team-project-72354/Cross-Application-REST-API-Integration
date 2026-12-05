@@ -1,0 +1,8 @@
+# Copy to .dev.vars for local development. .dev.vars is git-ignored.
+# Overrides the values in wrangler.jsonc when running `wrangler dev`.
+
+# Local partner stub: node tools/partner-stub.mjs
+PARTNER_API_BASE_URL = "http://localhost:8788"
+
+# The partner's real deployment (no trailing slash, no /api suffix):
+# PARTNER_API_BASE_URL = "https://denys-app.example.workers.dev"

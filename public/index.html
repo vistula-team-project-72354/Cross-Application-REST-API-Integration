@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kate Market — own and external supplier products</title>
+  <meta name="description" content="Marketplace showing its own products from its own database and external supplier products retrieved through a partner REST API.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <h1>Kate Market</h1>
+    <p class="subtitle">
+      Cross-Application REST API Integration ·
+      student <strong>72354</strong> · partner <strong>71661</strong>
+    </p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ============ OUR OWN PRODUCTS ============ -->
+  <section class="panel panel-local" id="local-panel">
+    <div class="panel-head">
+      <div>
+        <h2>Our products</h2>
+        <p class="panel-note">
+          Stored in this application's own database (Cloudflare D1) and managed here.
+        </p>
+      </div>
+      <span class="badge badge-local">local database</span>
+    </div>
+
+    <form class="toolbar" id="search-form">
+      <input type="search" id="search-input" placeholder="Filter by name…"
+             aria-label="Filter our products by name">
+      <button type="submit">Search</button>
+      <button type="reset" class="ghost">Reset</button>
+    </form>
+
+    <p class="status" id="local-status" role="status">Loading…</p>
+    <div class="cards" id="local-list"></div>
+
+    <details class="form-wrap" id="form-details">
+      <summary id="form-summary">Add a product</summary>
+
+      <form class="product-form" id="product-form" novalidate>
+        <input type="hidden" id="field-id">
+
+        <label class="field">
+          <span>Name <abbr title="required">*</abbr></span>
+          <input id="field-name" type="text" maxlength="120" required>
+        </label>
+
+        <label class="field">
+          <span>Category</span>
+          <input id="field-category" type="text" maxlength="60" list="category-list">
+          <datalist id="category-list"></datalist>
+        </label>
+
+        <label class="field">
+          <span>Price, EUR <abbr title="required">*</abbr></span>
+          <input id="field-price" type="number" step="0.01" min="0" required>
+        </label>
+
+        <label class="field">
+          <span>Stock</span>
+          <input id="field-stock" type="number" step="1" min="0" value="0">
+        </label>
+
+        <label class="field field-full">
+          <span>Description</span>
+          <textarea id="field-description" rows="2" maxlength="500"></textarea>
+        </label>
+
+        <div class="form-actions field-full">
+          <button type="submit" id="save-button">Save product</button>
+          <button type="button" class="ghost" id="cancel-edit" hidden>Cancel editing</button>
+        </div>
+
+        <p class="form-errors field-full" id="form-errors" role="alert"></p>
+      </form>
+    </details>
+  </section>
+
+  <!-- ============ EXTERNAL SUPPLIER PRODUCTS ============ -->
+  <section class="panel panel-external" id="external-panel">
+    <div class="panel-head">
+      <div>
+        <h2>External supplier products</h2>
+        <p class="panel-note" id="external-source">
+          Retrieved by this application's <strong>backend</strong> from the partner's REST API.
+          This application never touches the partner's database.
+        </p>
+      </div>
+      <span class="badge badge-checking" id="external-badge">checking…</span>
+    </div>
+
+    <p class="status" id="external-status" role="status">Loading…</p>
+    <div class="cards" id="external-list"></div>
+
+    <div class="toolbar">
+      <button type="button" class="ghost" id="external-refresh">Refresh external data</button>
+    </div>
+
+    <details class="diag" id="external-diag" hidden>
+      <summary>Contract warnings from the partner response</summary>
+      <ul id="external-warnings"></ul>
+    </details>
+  </section>
+
+</main>
+
+<footer class="site-footer wrap">
+  <h2>This application's REST API</h2>
+  <ul class="api-links">
+    <li><a href="/api/products">GET /api/products</a> — own catalogue (the endpoint the partner consumes)</li>
+    <li><a href="/api/products/statistics">GET /api/products/statistics</a> — aggregates</li>
+    <li><a href="/api/info">GET /api/info</a> — application identity</li>
+    <li><a href="/api/external/products">GET /api/external/products</a> — partner catalogue as served to this page</li>
+    <li><a href="/api/health">GET /api/health</a> — liveness</li>
+  </ul>
+  <p class="muted" id="footer-info"></p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

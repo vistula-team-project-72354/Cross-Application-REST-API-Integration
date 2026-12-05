@@ -1,0 +1,43 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "kate-market-72354",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+
+  // Static front-end. With the default `not_found_handling` ("none") a request
+  // that matches no file in ./public is passed to the Worker, which is how
+  // /api/* reaches the router below. Do NOT switch this to
+  // "single-page-application" — it would answer /api/* with index.html.
+  "assets": {
+    "directory": "./public"
+  },
+
+  // Own database. `database_id` is filled in by `npm run db:create`
+  // (see README, "Deploy"). The placeholder is fine for local dev and tests,
+  // which use a simulated local D1.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "kate-market",
+      "database_id": "REPLACE_WITH_DATABASE_ID",
+      "migrations_dir": "migrations"
+    }
+  ],
+
+  "vars": {
+    "APP_NAME": "Kate Market",
+    "APP_VERSION": "1.0.0",
+    "STUDENT_ID": "72354",
+    "PARTNER_STUDENT_ID": "71661",
+    "PARTNER_NAME": "External supplier (71661)",
+
+    // Partner base URL: no trailing slash, no /api suffix.
+    // Empty value => the external section reports "unavailable" instead of
+    // failing, so the app stays usable before the partner is deployed.
+    "PARTNER_API_BASE_URL": ""
+  },
+
+  "observability": {
+    "enabled": true
+  }
+}
